@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activity 7 Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .container { width: 80%; margin: 20px auto; font-family: sans-serif; }
+        form { background: #f4f4f4; padding: 20px; border-radius: 8px; margin-top: 20px; }
+        input { margin-bottom: 10px; display: block; width: 100%; padding: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Performance Line Chart</h1>
+        
+        <canvas id="studentChart"></canvas>
+
+        <form method="POST" action="">
+            {% csrf_token %}
+            <h3>Add New Student Entry</h3>
+            <input type="text" name="name" placeholder="Student Name" required>
+            <input type="number" name="score" placeholder="Score" required>
+            <input type="text" name="subject" placeholder="Subject" required>
+            <input type="date" name="exam_date" required>
+            <button type="submit" style="padding: 10px 20px; cursor: pointer;">Add to Cloud</button>
+        </form>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('studentChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line', // Required for Task 2
+            data: {
+                labels: {{ labels|safe }},
+                datasets: [{
+                    label: 'Scores over Time',
+                    data: {{ scores|safe }},
+                    borderColor: '#4bc0c0',
+                    tension: 0.1,
+                    fill: false
+                }]
+            }
+        });
+    </script>
+</body>
+</html>
